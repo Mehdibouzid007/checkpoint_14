@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #667eea;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #667eea;
+            color: white;
+            padding: 8px 40px;
+            transform: rotate(45deg);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .plan-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-size: 48px;
+            font-weight: 800;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .plan-period {
+            font-size: 16px;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+            position: relative;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: #48bb78;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .plan-features li.unavailable::before {
+            content: '✗';
+            color: #e53e3e;
+        }
+
+        .plan-features li.unavailable {
+            color: #a0aec0;
+            text-decoration: line-through;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-button.secondary {
+            background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+        }
+
+        .cta-button.secondary:hover {
+            box-shadow: 0 10px 20px rgba(113, 128, 150, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .pricing-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .pricing-card {
+                padding: 30px 20px;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pricing-container">
+        <!-- Basic Plan -->
+        <div class="pricing-card">
+            <h2 class="plan-title">Basic Plan</h2>
+            <div class="plan-price">$9.99</div>
+            <div class="plan-period">per month</div>
+            
+            <ul class="plan-features">
+                <li>1 GB Storage</li>
+                <li>Basic Support</li>
+                <li>All Core Features</li>
+                <li class="unavailable">Advanced Analytics</li>
+                <li class="unavailable">Priority Support</li>
+            </ul>
+            
+            <button class="cta-button secondary">Start Trial</button>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="pricing-card featured">
+            <h2 class="plan-title">Pro Plan</h2>
+            <div class="plan-price">$19.99</div>
+            <div class="plan-period">per month</div>
+            
+            <ul class="plan-features">
+                <li>10 GB Storage</li>
+                <li>Priority Support</li>
+                <li>All Core Features</li>
+                <li>Advanced Analytics</li>
+                <li>API Access</li>
+            </ul>
+            
+            <button class="cta-button">Get Started</button>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="pricing-card">
+            <h2 class="plan-title">Enterprise</h2>
+            <div class="plan-price">$49.99</div>
+            <div class="plan-period">per month</div>
+            
+            <ul class="plan-features">
+                <li>Unlimited Storage</li>
+                <li>24/7 Support</li>
+                <li>All Core Features</li>
+                <li>Advanced Analytics</li>
+                <li>Custom Integrations</li>
+            </ul>
+            
+            <button class="cta-button secondary">Contact Sales</button>
+        </div>
+    </div>
+
+    <script>
+        // DRY principle: Single function to handle button clicks
+        function handlePlanSelection(planName, price) {
+            console.log(`Selected ${planName} at ${price}`);
+            // Add your logic here (e.g., redirect to signup, open modal, etc.)
+        }
+
+        // DRY principle: Event delegation instead of multiple event listeners
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('cta-button')) {
+                const card = e.target.closest('.pricing-card');
+                const planName = card.querySelector('.plan-title').textContent;
+                const price = card.querySelector('.plan-price').textContent;
+                handlePlanSelection(planName, price);
+            }
+        });
+
+        // Add smooth scroll behavior for better UX
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
